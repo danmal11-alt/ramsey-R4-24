@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\title{A new lower bound for the Ramsey number $R(4,24)$:\\ $R(4,24)\ge 368$}
+\author{Daniel Maldonado F\'elix\\
+Universidad Aut\'onoma de Nayarit, Tepic, Nayarit, M\'exico\\
+\texttt{danmal11@gmail.com}}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We exhibit a graph on $367$ vertices with clique number $3$ and independence number $23$.
+Consequently $R(4,24)\ge 368$. The graph is an induced subgraph of the quartic-residue Cayley graph on
+$\mathbb{F}_{457}$ used by Lindsay and Cain to prove $R(4,25)\ge 458$: we delete $90$ vertices that meet every
+independent set of order $24$ of the parent graph. The deletion set is listed explicitly and the bound has been
+checked by exhaustive computer search. The value $R(4,24)$ is not listed in the dynamic survey
+\emph{Small Ramsey Numbers} (revision 18, April 2026); the best lower bound we could find implied by published
+constructions is $R(4,24)\ge 325$.
+\end{abstract}
+
+\section{Result}
+\begin{theorem}
+$R(4,24)\ge 368$.
+\end{theorem}
+
+Let $p=457$ (a prime with $p\equiv 1 \pmod 8$, so $-1$ is a quartic residue) and let
+$Q=\{x^4 \bmod p : x\in\mathbb{F}_p^\ast\}$, $|Q|=114$. Let $G_{457}$ be the Cayley graph on $\mathbb{Z}_{457}$ in which
+$x\sim y$ iff $x-y\in Q$. Lindsay and Cain~\cite{LC} showed that $G_{457}$ has no $K_4$ and no independent set of order
+$25$, giving $R(4,25)\ge 458$. We recomputed: $\omega(G_{457})=3$, $\alpha(G_{457})=24$.
+
+Let $D\subset\mathbb{Z}_{457}$ be the following set of $90$ elements:
+\begin{quote}\small
+3, 9, 14, 18, 20, 21, 27, 31, 36, 44, 56, 58, 59, 63, 67, 80, 82, 86, 88, 112, 117, 130, 146, 150, 153, 156, 167,
+174, 179, 180, 192, 193, 196, 197, 200, 206, 209, 214, 216, 219, 220, 221, 224, 225, 238, 245, 256, 260, 265, 274,
+277, 284, 295, 296, 297, 298, 302, 306, 307, 313, 315, 320, 321, 324, 341, 343, 344, 350, 352, 357, 359, 363, 368,
+369, 370, 371, 372, 374, 375, 376, 379, 386, 392, 409, 425, 439, 444, 448, 451, 455.
+\end{quote}
+The induced subgraph $H=G_{457}-D$ has $367$ vertices and $16\,925$ edges (degrees between $86$ and $97$).
+Since $H$ is an induced subgraph of $G_{457}$ it contains no $K_4$, and because $D$ meets every independent set of
+order $24$ of $G_{457}$, $\alpha(H)\le 23$ (in fact $\alpha(H)=23$). Hence $H$ is a $(4,24)$-graph on $367$ vertices.
+
+\section{How the deletion set was found}
+\begin{enumerate}
+\item \textbf{Enumeration.} The maps $x\mapsto ax+b$ with $a\in Q$, $b\in\mathbb{Z}_{457}$ are automorphisms of
+$G_{457}$. Every independent set of order $24$ is equivalent to one containing $\{0,g^i\}$, $i\in\{1,2,3\}$, where
+$g=13$ is a primitive root. A bitset branch-and-bound clique search (greedy-colouring bound) on the complement found
+$1\,104$ such sets; expanding orbits gives exactly $104\,196$ independent sets of order $24$ in $G_{457}$
+(each vertex lies in the same number of them).
+\item \textbf{Transversal.} We searched for a small set of vertices meeting all $104\,196$ sets (a hitting set):
+a greedy choice gives $93$ vertices and focused simulated annealing (swap moves guided by un-hit sets) reduces
+it to $90$. With $89$ the search left one set un-hit; we do not claim $90$ is optimal.
+\end{enumerate}
+The same thinning idea (deleting a transversal of the maximum independent sets of the quartic-residue graph on
+$\mathbb{F}_{313}$) was used earlier by M.~Didin to obtain $R(4,21)\ge 260$~\cite{Didin}; we arrived at it
+independently (our own run for $\mathbb{F}_{313}$ gave $R(4,21)\ge 259$, so we make no claim there).
+
+\section{Verification}
+\begin{itemize}
+\item \texttt{construct\_and\_check.py} (pure Python) rebuilds $H$ from the definition above and checks that it equals
+the adjacency matrix in \texttt{R4\_24\_n367\_adjacency.txt}.
+\item \texttt{verify\_fast\_parallel.py} performs an exhaustive search on $H$ itself, \emph{without} using any symmetry:
+for every vertex $v$ it searches for a $4$-clique, and for an independent set of order $24$, among the vertices
+greater than $v$. Result: no $K_4$, no independent set of order $24$ ($4.54\times 10^9$ search nodes, about $5$
+minutes on 12 cores). As a negative control the same program immediately finds independent sets of order $23$.
+\item The clique search was cross-checked against \texttt{networkx} on $400$ random graphs (clique numbers and exact
+counts of cliques of a given size): no discrepancies.
+\item \texttt{verify\_igraph.py} is an independent check with igraph (Cliquer) in the style of the verification notebook
+of~\cite{NRT}; it is single-threaded and slow for the independence-number part.
+\end{itemize}
+
+\section{Context}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Number & Previous lower bound & Source \\
+\midrule
+$R(4,22)$ & $314$ & Lindsay--Cain~\cite{LC}; survey~\cite{Rad} \\
+$R(4,23)$ & $320$ & Zenodo record 24515233 (Nov.\ 2026)~\cite{R423} \\
+$R(4,24)$ & $325$ & implied by $R(k,l)\ge R(k,l-1)+2k-3$ \cite{Rad} \\
+$R(4,24)$ & $\mathbf{368}$ & this note \\
+$R(4,25)$ & $458$ & Lindsay--Cain~\cite{LC} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Constructions such as $R(k,p+q-1)\ge R(k,p)+R(k,q)+k-3$~\cite{Rad} give much smaller values for $R(4,24)$.
+We searched arXiv, Zenodo, GitHub and the web on 28 November 2026 and found no published lower bound for
+$R(4,24)$ above $325$.
+
+\section*{Use of artificial intelligence}
+The search strategy, the code (clique search, enumeration, hitting-set annealing and verification) and a first
+draft of this note were developed with the assistance of the AI model Claude (Anthropic), working under the direction
+of the author. All results were checked by exhaustive computation as described above, and the author takes
+responsibility for the content.
+
+\section*{Data and code}
+All files (adjacency matrix, deletion set, rebuilding script, verification programs) are included in this record and
+released under CC BY 4.0.
+
+\begin{thebibliography}{9}
+\bibitem{Rad} S.~P.~Radziszowski, Small Ramsey Numbers, \emph{Electron.\ J.\ Combin.}\ Dynamic Survey DS1, revision 18
+(April 2026), \url{https://doi.org/10.37236/21}.
+\bibitem{LC} M.~Lindsay and J.~W.~Cain, Improved lower bounds on the classical Ramsey numbers $R(4,22)$ and $R(4,25)$,
+arXiv:1510.06102 (2015).
+\bibitem{Didin} M.~Didin, Thinning a quartic-residue Ramsey graph: $R(4,21)\ge 260$, Zenodo (2026),
+\url{https://doi.org/10.5281/zenodo.22112873}.
+\bibitem{R423} $R(4,23)\ge 320$: a 319-vertex Ramsey graph, Zenodo (2026), record 24515233;
+\url{https://github.com/Petebacher/ramsey-r4-23}.
+\bibitem{NRT} A.~Nagda, P.~Raghavan and A.~Thakurta, Reinforced generation of combinatorial structures: Ramsey numbers,
+arXiv:2603.09172 (2026); code at \url{https://github.com/google-research/google-research/tree/master/ramsey_number_bounds}.
+\end{thebibliography}
+\end{document}

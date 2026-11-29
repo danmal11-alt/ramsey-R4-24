@@ -1,0 +1,21 @@
+{
+  "title": "A new lower bound for the Ramsey number R(4,24): R(4,24) >= 368",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We exhibit a graph on 367 vertices with clique number 3 and independence number 23. Consequently R(4,24) &ge; 368. The graph is obtained by deleting 90 vertices from the quartic-residue Cayley graph on F<sub>457</sub> used by Lindsay and Cain to prove R(4,25) &ge; 458; the deleted vertices meet all 104,196 independent sets of order 24 of the parent graph. The bound is verified by exhaustive computer search (no symmetry assumed). R(4,24) is not listed in Radziszowski's survey Small Ramsey Numbers (DS1.18, April 2026); the best lower bound we could find implied by published constructions was 325.</p><p>Use of AI: the search strategy, code and a first draft of the note were developed with the assistance of the AI model Claude (Anthropic), under the direction of the author. All results were verified by exhaustive computation.</p>",
+  "creators": [
+    {
+      "name": "Maldonado Félix, Daniel",
+      "affiliation": "Universidad Autónoma de Nayarit, Tepic, Nayarit, México"
+    }
+  ],
+  "keywords": ["Ramsey numbers", "R(4,24)", "lower bound", "quartic residue graph", "Cayley graph"],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "related_identifiers": [
+    {"identifier": "arXiv:1510.06102", "relation": "isDerivedFrom", "scheme": "arxiv"},
+    {"identifier": "10.37236/21", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.22112873", "relation": "references", "scheme": "doi"}
+  ],
+  "notes": "Contact: danmal11@gmail.com"
+}
