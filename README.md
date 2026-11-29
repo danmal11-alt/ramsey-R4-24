@@ -1,8 +1,8 @@
 # R(4,24) ≥ 370
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642443.svg)](https://doi.org/10.5281/zenodo.24642443)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642442.svg)](https://doi.org/10.5281/zenodo.24642442)
 
-**Cite as:** D. Maldonado Félix, *A new lower bound for the Ramsey number R(4,24): R(4,24) ≥ 370*, Zenodo (2026), https://doi.org/10.5281/zenodo.24642443
+**Cite as:** D. Maldonado Félix, *A new lower bound for the Ramsey number R(4,24): R(4,24) ≥ 370*, Zenodo (2026), https://doi.org/10.5281/zenodo.24642442 (all versions; v1.1: 10.5281/zenodo.24651951, v1.0: 10.5281/zenodo.24642443)
 
 **Author:** Daniel Maldonado Félix — Universidad Autónoma de Nayarit, Tepic, Nayarit, México — danmal11@gmail.com
 
