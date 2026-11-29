@@ -1,5 +1,9 @@
 # R(4,24) ≥ 368
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642443.svg)](https://doi.org/10.5281/zenodo.24642443)
+
+**Cite as:** D. Maldonado Félix, *A new lower bound for the Ramsey number R(4,24): R(4,24) ≥ 368*, Zenodo (2026), https://doi.org/10.5281/zenodo.24642443
+
 **Author:** Daniel Maldonado Félix — Universidad Autónoma de Nayarit, Tepic, Nayarit, México — danmal11@gmail.com
 
 A graph on **367 vertices** with no K4 and no independent set of order 24, hence **R(4,24) ≥ 368**.
