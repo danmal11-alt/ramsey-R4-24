@@ -1,28 +1,28 @@
-# R(4,24) ≥ 368
+# R(4,24) ≥ 370
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642443.svg)](https://doi.org/10.5281/zenodo.24642443)
 
-**Cite as:** D. Maldonado Félix, *A new lower bound for the Ramsey number R(4,24): R(4,24) ≥ 368*, Zenodo (2026), https://doi.org/10.5281/zenodo.24642443
+**Cite as:** D. Maldonado Félix, *A new lower bound for the Ramsey number R(4,24): R(4,24) ≥ 370*, Zenodo (2026), https://doi.org/10.5281/zenodo.24642443
 
 **Author:** Daniel Maldonado Félix — Universidad Autónoma de Nayarit, Tepic, Nayarit, México — danmal11@gmail.com
 
-A graph on **367 vertices** with no K4 and no independent set of order 24, hence **R(4,24) ≥ 368**.
+A graph on **369 vertices** with no K4 and no independent set of order 24, hence **R(4,24) ≥ 370** (version 1.1; version 1.0 gave 368 with 90 deleted vertices).
 The previous best lower bound we could find was 325 (implied by R(4,23) ≥ 320 and R(k,l) ≥ R(k,l−1) + 2k − 3);
 R(4,24) is not listed in Radziszowski's survey *Small Ramsey Numbers* (DS1.18, April 2026).
 
 ## Construction
 
-Vertices: Z_457 minus 90 deleted elements (see `construction_data.json` or the note).
+Vertices: Z_457 minus 88 deleted elements (see `construction_data.json` or the note).
 x ~ y iff x − y is a nonzero quartic residue mod 457.
 The parent graph is the quartic-residue Cayley graph of Lindsay and Cain (arXiv:1510.06102), with ω = 3 and α = 24.
-The 90 deleted vertices meet all 104,196 independent sets of order 24 of the parent graph.
+The 88 deleted vertices meet all 104,196 independent sets of order 24 of the parent graph.
 
 ## Files
 
 | File | Content |
 |---|---|
 | `R4_24_note.pdf` / `.tex` | Short note with the construction, method, verification and references |
-| `R4_24_n367_adjacency.txt` | 367 × 367 adjacency matrix (rows of 0/1) |
+| `R4_24_n369_adjacency.txt` | 369 × 369 adjacency matrix (rows of 0/1) |
 | `construction_data.json` | p = 457, quartic residues, deleted and kept vertices |
 | `construct_and_check.py` | Pure Python: rebuilds the graph and compares with the matrix |
 | `verify_fast_parallel.py` + `cliques.py` | Exhaustive parallel check (numpy + numba), no symmetry assumed |
@@ -33,10 +33,10 @@ The 90 deleted vertices meet all 104,196 independent sets of order 24 of the par
 ```
 python construct_and_check.py
 pip install numpy numba
-python verify_fast_parallel.py R4_24_n367_adjacency.txt 4 24 12
+python verify_fast_parallel.py R4_24_n369_adjacency.txt 4 24 12
 ```
-Expected: `VALID: no K4 and no independent set of size 24 -> R(4,24) >= 368`
-(4.54 × 10^9 search nodes; about 5 minutes on 12 cores).
+Expected: `VALID: no K4 and no independent set of size 24 -> R(4,24) >= 370`
+(4.85 × 10^9 search nodes; about 12 minutes on 4 cores).
 
 ## Use of AI
 

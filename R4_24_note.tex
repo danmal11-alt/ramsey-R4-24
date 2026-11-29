@@ -6,18 +6,18 @@
 \usepackage{hyperref}
 \usepackage{booktabs}
 \newtheorem{theorem}{Theorem}
-\title{A new lower bound for the Ramsey number $R(4,24)$:\\ $R(4,24)\ge 368$}
+\title{A new lower bound for the Ramsey number $R(4,24)$:\\ $R(4,24)\ge 370$}
 \author{Daniel Maldonado F\'elix\\
 Universidad Aut\'onoma de Nayarit, Tepic, Nayarit, M\'exico\\
 \texttt{danmal11@gmail.com}}
-\date{November 2026}
+\date{November 2026 (version 1.1)}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We exhibit a graph on $367$ vertices with clique number $3$ and independence number $23$.
-Consequently $R(4,24)\ge 368$. The graph is an induced subgraph of the quartic-residue Cayley graph on
-$\mathbb{F}_{457}$ used by Lindsay and Cain to prove $R(4,25)\ge 458$: we delete $90$ vertices that meet every
+We exhibit a graph on $369$ vertices with clique number $3$ and independence number $23$.
+Consequently $R(4,24)\ge 370$. The graph is an induced subgraph of the quartic-residue Cayley graph on
+$\mathbb{F}_{457}$ used by Lindsay and Cain to prove $R(4,25)\ge 458$: we delete $88$ vertices that meet every
 independent set of order $24$ of the parent graph. The deletion set is listed explicitly and the bound has been
 checked by exhaustive computer search. The value $R(4,24)$ is not listed in the dynamic survey
 \emph{Small Ramsey Numbers} (revision 18, April 2026); the best lower bound we could find implied by published
@@ -26,7 +26,7 @@ constructions is $R(4,24)\ge 325$.
 
 \section{Result}
 \begin{theorem}
-$R(4,24)\ge 368$.
+$R(4,24)\ge 370$.
 \end{theorem}
 
 Let $p=457$ (a prime with $p\equiv 1 \pmod 8$, so $-1$ is a quartic residue) and let
@@ -34,16 +34,13 @@ $Q=\{x^4 \bmod p : x\in\mathbb{F}_p^\ast\}$, $|Q|=114$. Let $G_{457}$ be the Cay
 $x\sim y$ iff $x-y\in Q$. Lindsay and Cain~\cite{LC} showed that $G_{457}$ has no $K_4$ and no independent set of order
 $25$, giving $R(4,25)\ge 458$. We recomputed: $\omega(G_{457})=3$, $\alpha(G_{457})=24$.
 
-Let $D\subset\mathbb{Z}_{457}$ be the following set of $90$ elements:
+Let $D\subset\mathbb{Z}_{457}$ be the following set of $88$ elements:
 \begin{quote}\small
-3, 9, 14, 18, 20, 21, 27, 31, 36, 44, 56, 58, 59, 63, 67, 80, 82, 86, 88, 112, 117, 130, 146, 150, 153, 156, 167,
-174, 179, 180, 192, 193, 196, 197, 200, 206, 209, 214, 216, 219, 220, 221, 224, 225, 238, 245, 256, 260, 265, 274,
-277, 284, 295, 296, 297, 298, 302, 306, 307, 313, 315, 320, 321, 324, 341, 343, 344, 350, 352, 357, 359, 363, 368,
-369, 370, 371, 372, 374, 375, 376, 379, 386, 392, 409, 425, 439, 444, 448, 451, 455.
+1, 2, 3, 4, 15, 20, 21, 26, 52, 56, 60, 61, 62, 65, 66, 69, 70, 74, 75, 76, 77, 93, 98, 102, 112, 115, 119, 139, 140, 150, 156, 168, 169, 189, 209, 218, 219, 220, 221, 225, 227, 230, 231, 234, 235, 236, 237, 245, 252, 263, 270, 275, 293, 294, 303, 312, 313, 320, 330, 331, 335, 339, 346, 348, 354, 355, 364, 365, 372, 384, 386, 389, 393, 401, 404, 407, 408, 410, 414, 415, 419, 420, 436, 438, 443, 450, 453, 454.
 \end{quote}
-The induced subgraph $H=G_{457}-D$ has $367$ vertices and $16\,925$ edges (degrees between $86$ and $97$).
+The induced subgraph $H=G_{457}-D$ has $369$ vertices and $17\,119$ edges (degrees between $87$ and $98$).
 Since $H$ is an induced subgraph of $G_{457}$ it contains no $K_4$, and because $D$ meets every independent set of
-order $24$ of $G_{457}$, $\alpha(H)\le 23$ (in fact $\alpha(H)=23$). Hence $H$ is a $(4,24)$-graph on $367$ vertices.
+order $24$ of $G_{457}$, $\alpha(H)\le 23$ (in fact $\alpha(H)=23$). Hence $H$ is a $(4,24)$-graph on $369$ vertices.
 
 \section{How the deletion set was found}
 \begin{enumerate}
@@ -53,8 +50,9 @@ $g=13$ is a primitive root. A bitset branch-and-bound clique search (greedy-colo
 $1\,104$ such sets; expanding orbits gives exactly $104\,196$ independent sets of order $24$ in $G_{457}$
 (each vertex lies in the same number of them).
 \item \textbf{Transversal.} We searched for a small set of vertices meeting all $104\,196$ sets (a hitting set):
-a greedy choice gives $93$ vertices and focused simulated annealing (swap moves guided by un-hit sets) reduces
-it to $90$. With $89$ the search left one set un-hit; we do not claim $90$ is optimal.
+a greedy choice gives $93$ vertices and focused simulated annealing (swap moves guided by un-hit sets) run in parallel
+with many random seeds, reduces it to $88$. Attempts with $87$ left at least one set un-hit; we do not claim $88$ is optimal.
+(Version 1.0 of this record deleted $90$ vertices and gave $R(4,24)\ge 368$.)
 \end{enumerate}
 The same thinning idea (deleting a transversal of the maximum independent sets of the quartic-residue graph on
 $\mathbb{F}_{313}$) was used earlier by M.~Didin to obtain $R(4,21)\ge 260$~\cite{Didin}; we arrived at it
@@ -63,11 +61,11 @@ independently (our own run for $\mathbb{F}_{313}$ gave $R(4,21)\ge 259$, so we m
 \section{Verification}
 \begin{itemize}
 \item \texttt{construct\_and\_check.py} (pure Python) rebuilds $H$ from the definition above and checks that it equals
-the adjacency matrix in \texttt{R4\_24\_n367\_adjacency.txt}.
+the adjacency matrix in \texttt{R4\_24\_n369\_adjacency.txt}.
 \item \texttt{verify\_fast\_parallel.py} performs an exhaustive search on $H$ itself, \emph{without} using any symmetry:
 for every vertex $v$ it searches for a $4$-clique, and for an independent set of order $24$, among the vertices
-greater than $v$. Result: no $K_4$, no independent set of order $24$ ($4.54\times 10^9$ search nodes, about $5$
-minutes on 12 cores). As a negative control the same program immediately finds independent sets of order $23$.
+greater than $v$. Result: no $K_4$, no independent set of order $24$ ($4.85\times 10^9$ search nodes, about $12$
+minutes on 4 cores). As a negative control the same program immediately finds independent sets of order $23$.
 \item The clique search was cross-checked against \texttt{networkx} on $400$ random graphs (clique numbers and exact
 counts of cliques of a given size): no discrepancies.
 \item \texttt{verify\_igraph.py} is an independent check with igraph (Cliquer) in the style of the verification notebook
@@ -83,7 +81,7 @@ Number & Previous lower bound & Source \\
 $R(4,22)$ & $314$ & Lindsay--Cain~\cite{LC}; survey~\cite{Rad} \\
 $R(4,23)$ & $320$ & Zenodo record 24515233 (Nov.\ 2026)~\cite{R423} \\
 $R(4,24)$ & $325$ & implied by $R(k,l)\ge R(k,l-1)+2k-3$ \cite{Rad} \\
-$R(4,24)$ & $\mathbf{368}$ & this note \\
+$R(4,24)$ & $\mathbf{370}$ & this note (v1.1; v1.0 gave 368) \\
 $R(4,25)$ & $458$ & Lindsay--Cain~\cite{LC} \\
 \bottomrule
 \end{tabular}

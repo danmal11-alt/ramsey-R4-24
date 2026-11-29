@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this graph, please cite it as below."
-title: "A new lower bound for the Ramsey number R(4,24): R(4,24) >= 368"
+title: "A new lower bound for the Ramsey number R(4,24): R(4,24) >= 370"
 authors:
   - family-names: "Maldonado Félix"
     given-names: "Daniel"
     affiliation: "Universidad Autónoma de Nayarit, Tepic, Nayarit, México"
     email: "danmal11@gmail.com"
 date-released: 2026-11-29
+version: "1.1"
 doi: "10.5281/zenodo.24642443"
 license: CC-BY-4.0
 keywords:

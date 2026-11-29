@@ -5,7 +5,7 @@ Single-threaded; the independence-number computation can take many hours.
 """
 import igraph
 
-rows = [l.strip() for l in open('R4_24_n367_adjacency.txt') if l.strip()]
+rows = [l.strip() for l in open('R4_24_n369_adjacency.txt') if l.strip()]
 n = len(rows)
 edges = [(i, j) for i in range(n) for j in range(i + 1, n) if rows[i][j] == '1']
 g = igraph.Graph(n=n, edges=edges, directed=False)
